@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FCE4EC">
+  <title>ANJI'S TIMER</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">A</span><span>ANJI'S TIMER</span></div>
+    <div class="top-actions">
+      <button id="soundBtn" class="icon-btn" title="Sound effects" aria-label="Toggle sound">♪</button>
+      <button id="themeBtn" class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+      <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="left-panel">
+      <section class="card session-card">
+        <div class="session-heading">
+          <div>
+            <span class="eyebrow">Session</span>
+            <select id="sessionSelect" aria-label="Current session"></select>
+          </div>
+          <button id="sessionMenuBtn" class="small-btn" title="Manage sessions">•••</button>
+        </div>
+        <div class="session-actions" id="sessionActions">
+          <button id="newSessionBtn">New</button>
+          <button id="renameSessionBtn">Rename</button>
+          <button id="deleteSessionBtn" class="danger-text">Delete</button>
+        </div>
+      </section>
+
+      <section class="card stats-card">
+        <div class="stat main-stat"><span>Current solve</span><strong id="currentSolve">—</strong></div>
+        <div class="stat-grid">
+          <div class="stat"><span>Solves</span><strong id="solveCount">0</strong></div>
+          <div class="stat"><span>Session mean</span><strong id="sessionMean">—</strong></div>
+          <div class="stat"><span>PB</span><strong id="pb">—</strong></div>
+          <div class="stat"><span>Ao5</span><strong id="ao5">—</strong></div>
+          <div class="stat"><span>Ao12</span><strong id="ao12">—</strong></div>
+        </div>
+      </section>
+
+      <section class="card history-card">
+        <div class="history-heading"><h2>Solves</h2><button id="clearSessionBtn" class="small-btn">Reset</button></div>
+        <div class="history-table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Time</th><th>Ao5</th><th>Ao12</th><th></th></tr></thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </aside>
+
+    <section class="timer-section">
+      <div class="scramble-row">
+        <div>
+          <label for="puzzleSelect">Puzzle</label>
+          <select id="puzzleSelect">
+            <option value="3">3×3×3</option>
+            <option value="2">2×2×2</option>
+            <option value="4">4×4×4</option>
+            <option value="5">5×5×5</option>
+            <option value="pyra">Pyraminx</option>
+            <option value="mega">Megaminx</option>
+          </select>
+        </div>
+        <div class="scramble-wrap">
+          <div id="scramble" class="scramble" aria-live="polite"></div>
+          <button id="newScrambleBtn" class="new-scramble" title="New scramble">↻</button>
+        </div>
+      </div>
+
+      <div id="timerArea" class="timer-area">
+        <div id="timerState" class="timer-state">Ready</div>
+        <div id="timer" class="timer">0.00</div>
+        <div id="inspection" class="inspection hidden">15</div>
+        <button id="touchControl" class="touch-control">Hold / tap</button>
+      </div>
+
+      <div class="timer-controls">
+        <button id="inspectionBtn" class="control-btn" aria-pressed="false">Inspection: Off</button>
+        <button id="deleteLastBtn" class="control-btn">Delete last</button>
+        <button id="exportBtn" class="control-btn">Export CSV</button>
+        <label class="control-btn file-btn">Import CSV<input id="importInput" type="file" accept=".csv,text/csv"></label>
+      </div>
+      <p class="shortcut-hint">Hold <kbd>Space</kbd>, release to start · press <kbd>Space</kbd> to stop</p>
+    </section>
+  </main>
+
+  <div id="settingsPanel" class="drawer" aria-hidden="true">
+    <div class="drawer-header"><h2>Settings</h2><button id="closeSettings" class="icon-btn">×</button></div>
+    <label class="setting-row"><span>Sound effects</span><input id="soundToggle" type="checkbox"></label>
+    <label class="setting-row"><span>Dark mode</span><input id="darkToggle" type="checkbox"></label>
+    <label class="setting-row"><span>WCA inspection</span><input id="inspectionToggle" type="checkbox"></label>
+  </div>
+  <div id="drawerBackdrop" class="backdrop hidden"></div>
+
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close">×</button>
+      <h2>Solve details</h2>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <div id="actionModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card action-modal-card">
+      <button id="closeActionModal" class="modal-close" aria-label="Close">×</button>
+      <h2 id="actionModalTitle">Confirm</h2>
+      <p id="actionModalMessage"></p>
+      <input id="actionModalInput" class="action-modal-input hidden" autocomplete="off">
+      <div class="action-modal-actions">
+        <button id="actionModalCancel" class="control-btn">Cancel</button>
+        <button id="actionModalConfirm" class="control-btn action-confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
