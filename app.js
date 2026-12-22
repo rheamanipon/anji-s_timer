@@ -275,7 +275,6 @@ function beep(frequency = 660) {
 }
 
 function resetTimerDisplay() {
-  $("timer").textContent = "0.00";
   $("timerState").textContent = "Ready";
   $("timerArea").className = "timer-area";
   $("inspection").classList.add("hidden");
@@ -335,7 +334,6 @@ function stopTimer() {
   renderStats();
   renderHistory();
   setScramble();
-  setTimeout(resetTimerDisplay, 1200);
 }
 
 function startInspection() {
