@@ -134,6 +134,9 @@ tbody tr.pb-row { background:rgba(232,160,191,.18); }
 .timer-area.holding { background:#fff0f3; border-color:var(--danger); }
 .timer-area.ready { background:#edf9f1; border-color:var(--good); }
 .timer-area.running { background:#fff7fa; border-color:var(--accent); }
+body.dark .timer-area.holding { background:#4a3038; border-color:#e88799; }
+body.dark .timer-area.ready { background:#293e34; border-color:#78c79a; }
+body.dark .timer-area.running { background:#30272d; border-color:var(--accent); }
 .timer-state { position:absolute; top:22px; color:var(--accent-dark); font-size:13px; letter-spacing:.12em; text-transform:uppercase; }
 .timer { color:var(--text); font-family:"Trebuchet MS","Arial Narrow",sans-serif; font-size:clamp(92px,18vw,220px); font-weight:800; letter-spacing:-.055em; line-height:.9; font-variant-numeric:tabular-nums; }
 .inspection { position:absolute; font-size:46px; color:var(--accent-dark); font-weight:700; }
